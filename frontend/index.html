@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Python Quiz — REST Frontend</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">PQ</div>
+          <div class="brandText">
+            <div class="title">Python Quiz</div>
+            <div class="subtitle">Vanilla HTML/CSS/JS frontend for your REST API</div>
+          </div>
+        </div>
+
+        <div class="connection" role="region" aria-label="API connection settings">
+          <div class="field">
+            <label for="baseUrl">API base URL</label>
+            <input
+              id="baseUrl"
+              type="url"
+              inputmode="url"
+              placeholder="http://127.0.0.1:8000"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <div class="hint">Used for all requests. Saved locally in your browser.</div>
+          </div>
+          <div class="field">
+            <label for="clientId">X-Client-Id (optional)</label>
+            <input
+              id="clientId"
+              type="text"
+              placeholder="demo-user"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <div class="hint">If empty, the API tracks stats under <code>anonymous</code>.</div>
+          </div>
+          <div class="connActions">
+            <button class="btn secondary" id="btnHealth" type="button">Health</button>
+            <div class="pill" id="healthPill" aria-live="polite">Not checked</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="card" aria-label="Quiz">
+          <div class="cardHeader">
+            <h2>Quiz</h2>
+            <div class="row">
+              <button class="btn" id="btnRandom" type="button">Random question</button>
+              <button class="btn ghost" id="btnAllQuestions" type="button">Browse all</button>
+            </div>
+          </div>
+
+          <div class="cardBody">
+            <div class="question" id="question">
+              <div class="muted">
+                Click <strong>Random question</strong> to begin, or <strong>Browse all</strong> to pick one.
+              </div>
+            </div>
+
+            <form id="answerForm" class="answerForm" autocomplete="off">
+              <fieldset class="choices" id="choices" disabled>
+                <legend class="srOnly">Answer choices</legend>
+              </fieldset>
+
+              <div class="answerActions">
+                <button class="btn" id="btnSubmit" type="submit" disabled>Submit answer</button>
+                <button class="btn secondary" id="btnSkip" type="button" disabled>Skip</button>
+                <div class="tiny muted">
+                  Accepts <code>A/B/C/D</code> or <code>1/2/3/4</code>.
+                </div>
+              </div>
+            </form>
+
+            <div id="result" class="result" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Stats">
+          <div class="cardHeader">
+            <h2>Stats</h2>
+            <div class="row">
+              <button class="btn secondary" id="btnRefreshStats" type="button">Refresh</button>
+              <button class="btn danger" id="btnResetStats" type="button">Reset</button>
+            </div>
+          </div>
+          <div class="cardBody">
+            <div class="statsGrid" id="statsGrid">
+              <div class="stat">
+                <div class="label">Client</div>
+                <div class="value" id="statClient">—</div>
+              </div>
+              <div class="stat">
+                <div class="label">Asked</div>
+                <div class="value" id="statAsked">—</div>
+              </div>
+              <div class="stat">
+                <div class="label">Correct</div>
+                <div class="value" id="statCorrect">—</div>
+              </div>
+              <div class="stat">
+                <div class="label">Accuracy</div>
+                <div class="value" id="statAccuracy">—</div>
+              </div>
+            </div>
+            <div class="muted tiny" id="statsNote">
+              Stats are tracked in-memory by the API per <code>X-Client-Id</code>.
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Question browser">
+          <div class="cardHeader">
+            <h2>All questions</h2>
+            <div class="row">
+              <button class="btn secondary" id="btnReloadQuestions" type="button">Reload</button>
+              <div class="pill" id="questionsCount">0</div>
+            </div>
+          </div>
+          <div class="cardBody">
+            <div class="searchRow">
+              <label class="srOnly" for="questionFilter">Filter questions</label>
+              <input
+                id="questionFilter"
+                type="search"
+                placeholder="Filter by id or text…"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </div>
+            <div class="questionsList" id="questionsList" role="list"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="muted tiny">
+          Tip: run the API with <code>uvicorn api:app --reload --port 8000</code>, then set base URL to
+          <code>http://127.0.0.1:8000</code>.
+        </div>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
